@@ -30,7 +30,6 @@
             background-color: transparent;
         }
 
-        /* Simple loading text */
         #loading {
             position: absolute;
             top: 0;
@@ -199,7 +198,6 @@
         <div id="loading-text">Loading 3D Model...</div>
     </div>
 
-    <!-- The viewer points to the closed cap model initially -->
     <model-viewer id="meterViewer"
         src="FIREBASE_LINK"
         camera-controls auto-rotate shadow-intensity="0">
@@ -241,7 +239,6 @@
             }
         });
 
-        // 400ms minimum loader display so loader doesn't flicker
         setTimeout(() => {
             isMinTimeElapsed = true;
             tryHideLoading();
@@ -260,7 +257,6 @@
             }
         });
 
-        // Function called from Flutter to toggle models
         function setCapMode(mode) {
             loadingContainer.style.transition = 'none';
             loadingContainer.style.display = 'flex';
