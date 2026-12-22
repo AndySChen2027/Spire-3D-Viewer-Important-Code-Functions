@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ─── Screen 1: QR Code Scanner ───────────────────────────────────────────────
+
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -159,13 +159,13 @@ class _ScannerScreenState extends State<ScannerScreen>
                   }
                 },
               ),
-              // White background overlay with transparent 180x180 hole
+
               Positioned.fill(
                 child: CustomPaint(
                   painter: WhiteOverlayPainter(boxRect: scanWindow),
                 ),
               ),
-              // Target Box Overlay
+    
               Positioned(
                 left: (constraints.maxWidth - 180) / 2,
                 top: ((constraints.maxHeight - 180) / 2) - 40,
@@ -272,7 +272,7 @@ class _ScannerScreenState extends State<ScannerScreen>
                   ],
                 ),
               ),
-              // Scanned Text Overlay
+       
               Positioned(
                 bottom: 50,
                 left: 24,
@@ -362,7 +362,7 @@ class _ScannerScreenState extends State<ScannerScreen>
   }
 }
 
-// ─── Screen 2: 3D Model Viewer ──────────────────────────────────────────────
+
 
 class ModelViewerScreen extends StatefulWidget {
   const ModelViewerScreen({super.key});
@@ -396,7 +396,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
     _loadLocalHtml();
   }
 
-  // Load the index.html file bundled in the assets folder
+ 
   Future<void> _loadLocalHtml() async {
     String htmlData = await rootBundle.loadString('assets/index.html');
     _webController.loadHtmlString(
@@ -407,7 +407,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
 
   void _setCapMode(String mode) {
     if (_currentMode == mode) return;
-    // Trigger the JavaScript function inside index.html
+   
     _webController.runJavaScript("setCapMode('$mode')");
     setState(() {
       _currentMode = mode;
@@ -436,7 +436,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
       body: Stack(
         children: [
           WebViewWidget(controller: _webController),
-          // Toggle buttons
+        
           Positioned(
             bottom: 75,
             left: 20,
@@ -560,7 +560,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
   }
 }
 
-// ─── Custom Painter for Corners ──────────────────────────────────────────────
+
 
 class CornerPainter extends CustomPainter {
   final Color color;
@@ -585,19 +585,19 @@ class CornerPainter extends CustomPainter {
 
     final path = Path();
 
-    // Top-left corner
+  
     path.moveTo(0, cornerLength);
     path.lineTo(0, borderRadius);
     path.quadraticBezierTo(0, 0, borderRadius, 0);
     path.lineTo(cornerLength, 0);
 
-    // Top-right corner
+   
     path.moveTo(size.width - cornerLength, 0);
     path.lineTo(size.width - borderRadius, 0);
     path.quadraticBezierTo(size.width, 0, size.width, borderRadius);
     path.lineTo(size.width, cornerLength);
 
-    // Bottom-right corner
+   
     path.moveTo(size.width, size.height - cornerLength);
     path.lineTo(size.width, size.height - borderRadius);
     path.quadraticBezierTo(
@@ -608,7 +608,7 @@ class CornerPainter extends CustomPainter {
     );
     path.lineTo(size.width - cornerLength, size.height);
 
-    // Bottom-left corner
+   
     path.moveTo(cornerLength, size.height);
     path.lineTo(borderRadius, size.height);
     path.quadraticBezierTo(0, size.height, 0, size.height - borderRadius);
